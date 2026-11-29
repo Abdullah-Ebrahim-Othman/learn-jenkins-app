@@ -20,5 +20,15 @@ pipeline {
                 '''
             }
         }
+        stage('test') {
+            steps {
+                sh'''
+                    echo Test stage
+                    npm ci
+                    npm test a
+                    ls -la
+                '''
+            }
+        }
     }
 }
