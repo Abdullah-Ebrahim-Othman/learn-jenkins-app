@@ -72,8 +72,25 @@ pipeline {
             }
             }
         }
+         stage('Deploy Stagging') {
+            agent{
+                docker{
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh'''
+                    npm install netlify-cli@20.1.1
+                    node/modules/.bin/netlify --version
+                    echo "Deploying to production. Site ID: $NETLIFY_SITE_ID"
+                    node/modules/.bin/netlify --status
+                    node/modules/.bin/netlify deploy --dir=build
+                '''
+            }
+        }
         
-        stage('Deploy') {
+        stage('Deploy Prod') {
             agent{
                 docker{
                     image 'node:18-alpine'
@@ -111,7 +128,6 @@ pipeline {
                         
                     }
                 }
-            }
             }
         }
     }
