@@ -90,6 +90,30 @@ pipeline {
                 '''
             }
         }
+
+        stage('Prod E2E') {
+                agent{
+                    docker{
+                        image 'mcr.microsoft.com/playwright:v1.64.1-noble'
+                        reuseNode true
+                    }
+                }
+                environment{
+                    CI_ENVIRONMENT_URL = ''
+                }
+                steps {
+                    sh'''
+                    npx playwright test --reporter=html
+                    '''
+                }
+                post {
+                    always {
+                        
+                    }
+                }
+            }
+            }
+        }
     }
 
 }
